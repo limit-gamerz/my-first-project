@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Fire Tournament - Live points table with placement, kill and total points for all teams.">
+    <meta name="keywords" content="Free Fire, points table, standings, placement, kills, total points">
+    <meta name="theme-color" content="#0b0b0b">
+    <title>Points Table | Free Fire Tournament</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pointstable.css">
+</head>
+<body>
+
+    <!-- ============================================================
+         Header / Navigation
+    ============================================================ -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="navbar__brand">FREE FIRE TOURNAMENT</a>
+
+            <ul class="navbar__menu">
+                <li><a href="index.html#home" class="navbar__link">Home</a></li>
+                <li><a href="index.html#points" class="navbar__link">Rules</a></li>
+                <li><a href="index.html#payment" class="navbar__link">Payment</a></li>
+                <li><a href="pointstable.html" class="navbar__link navbar__link--active">Points Table</a></li>
+                <li><a href="index.html#contact" class="navbar__link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ============================================================
+             Live Points Table
+             ------------------------------------------------------------
+             HOW TO UPDATE:
+             Edit the values inside pointstable.html:
+               1. Team name:    <td class="standings__team js-team">Team 1</td>
+               2. Placement:    <td class="js-placement">12</td>
+               3. Kills:        <td class="js-kill">9</td>
+             The script auto-calculates totals and moves the
+             highest-scoring team to the top.
+        ============================================================ -->
+        <section class="section" id="standings">
+            <h2 class="section__title">🏆 Live Points Table</h2>
+            <p class="section__subtitle">The team with the highest total points automatically ranks first.</p>
+
+            <div class="standings__table-wrap table-wrap">
+                <table class="points-table standings__table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Team</th>
+                            <th>Placement Points</th>
+                            <th>Kill Points</th>
+                            <th>Total Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="standingsBody">
+                        <tr>
+                            <td class="standings__rank js-rank">1</td>
+                            <td class="standings__team js-team">Team 1</td>
+                            <td class="js-placement">12</td>
+                            <td class="js-kill">9</td>
+                            <td class="standings__total js-total">0</td>
+                        </tr>
+                        <tr>
+                            <td class="standings__rank js-rank">2</td>
+                            <td class="standings__team js-team">Team 2</td>
+                            <td class="js-placement">10</td>
+                            <td class="js-kill">6</td>
+                            <td class="standings__total js-total">0</td>
+                        </tr>
+                        <tr>
+                            <td class="standings__rank js-rank">3</td>
+                            <td class="standings__team js-team">Team 3</td>
+                            <td class="js-placement">9</td>
+                            <td class="js-kill">8</td>
+                            <td class="standings__total js-total">0</td>
+                        </tr>
+                        <tr>
+                            <td class="standings__rank js-rank">4</td>
+                            <td class="standings__team js-team">Team 4</td>
+                            <td class="js-placement">8</td>
+                            <td class="js-kill">7</td>
+                            <td class="standings__total js-total">0</td>
+                        </tr>
+                        <tr>
+                            <td class="standings__rank js-rank">5</td>
+                            <td class="standings__team js-team">Team 5</td>
+                            <td class="js-placement">7</td>
+                            <td class="js-kill">5</td>
+                            <td class="standings__total js-total">0</td>
+                        </tr>
+                        <tr>
+                            <td class="standings__rank js-rank">6</td>
+                            <td class="standings__team js-team">Team 6</td>
+                            <td class="js-placement">6</td>
+                            <td class="js-kill">4</td>
+                            <td class="standings__total js-total">0</td>
+                        </tr>
+                        <tr>
+                            <td class="standings__rank js-rank">7</td>
+                            <td class="standings__team js-team">Team 7</td>
+                            <td class="js-placement">5</td>
+                            <td class="js-kill">3</td>
+                            <td class="standings__total js-total">0</td>
+                        </tr>
+                        <tr>
+                            <td class="standings__rank js-rank">8</td>
+                            <td class="standings__team js-team">Team 8</td>
+                            <td class="js-placement">4</td>
+                            <td class="js-kill">2</td>
+                            <td class="standings__total js-total">0</td>
+                        </tr>
+                        <tr>
+                            <td class="standings__rank js-rank">9</td>
+                            <td class="standings__team js-team">Team 9</td>
+                            <td class="js-placement">3</td>
+                            <td class="js-kill">1</td>
+                            <td class="standings__total js-total">0</td>
+                        </tr>
+                        <tr>
+                            <td class="standings__rank js-rank">10</td>
+                            <td class="standings__team js-team">Team 10</td>
+                            <td class="js-placement">2</td>
+                            <td class="js-kill">0</td>
+                            <td class="standings__total js-total">0</td>
+                        </tr>
+                        <tr>
+                            <td class="standings__rank js-rank">11</td>
+                            <td class="standings__team js-team">Team 11</td>
+                            <td class="js-placement">1</td>
+                            <td class="js-kill">0</td>
+                            <td class="standings__total js-total">0</td>
+                        </tr>
+                        <tr>
+                            <td class="standings__rank js-rank">12</td>
+                            <td class="standings__team js-team">Team 12</td>
+                            <td class="js-placement">0</td>
+                            <td class="js-kill">0</td>
+                            <td class="standings__total js-total">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="standings__note">To update points, edit the values in <code>pointstable.html</code> and refresh the page.</p>
+        </section>
+    </main>
+
+    <!-- ============================================================
+         Footer
+    ============================================================ -->
+    <footer class="footer">
+        <p class="footer__text">© 2026 Free Fire Tournament</p>
+    </footer>
+
+    <a href="index.html" class="standings__back-link">← Back to Home</a>
+
+    <!-- Scripts -->
+    <script src="pointstable.js" defer></script>
+</body>
+</html>

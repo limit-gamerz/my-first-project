@@ -1,0 +1,92 @@
+/* ============================================
+   Free Fire Tournament - Points Table
+   pointstable.css
+   ============================================
+   Table of Contents
+   1. Navigation
+   2. Section Subtitle
+   3. Points Table
+   4. Note
+   5. Back Link
+   ============================================ */
+
+/* ---------- 1. Navigation ---------- */
+
+.navbar__link--active {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* ---------- 2. Section Subtitle ---------- */
+
+.section__subtitle {
+    text-align: center;
+    color: var(--color-text-muted);
+    margin-bottom: 30px;
+}
+
+/* ---------- 3. Points Table ---------- */
+
+.standings__table-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.standings__table {
+    max-width: 100%;
+}
+
+.standings__rank {
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+.standings__team {
+    font-weight: 600;
+}
+
+.standings__total {
+    font-weight: 700;
+    color: var(--color-primary);
+    font-size: 1.15rem;
+}
+
+/* Leader highlight */
+.standings__table tbody tr:first-child {
+    background: #2a1a00;
+}
+
+.standings__table tbody tr:first-child .standings__total {
+    color: #ffd700;
+}
+
+/* ---------- 4. Note ---------- */
+
+.standings__note {
+    text-align: center;
+    color: var(--color-text-muted);
+    margin-top: 25px;
+    font-size: 0.9rem;
+}
+
+.standings__note code {
+    background: var(--color-surface-alt);
+    color: var(--color-primary);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+}
+
+/* ---------- 5. Back Link ---------- */
+
+.standings__back-link {
+    display: block;
+    text-align: center;
+    padding-bottom: 30px;
+    color: var(--color-primary);
+    font-weight: 600;
+    transition: color var(--transition);
+}
+
+.standings__back-link:hover {
+    color: var(--color-primary-hover);
+}

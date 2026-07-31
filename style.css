@@ -1,0 +1,755 @@
+/* ============================================
+   Free Fire Tournament
+   style.css
+   ============================================
+    Table of Contents
+    1. Design Tokens
+    2. Reset & Base
+    3. Buttons
+    4. Header & Navigation
+    5. Hero
+    6. Sections (general)
+    7. Cards
+    8. Forms
+    9. Points Table
+    10. Rules Grid
+    11. Winner
+    12. FAQ
+    13. Payment / Contact / Community
+    14. Footer
+    15. Loader
+    16. Floating Buttons (music, back to top)
+    17. Toast Notifications
+    18. Accessibility
+    19. Scrollbar
+    20. Responsive
+    21. Reduced Motion
+    ============================================ */
+
+/* ---------- 1. Design Tokens ---------- */
+
+:root {
+    --color-bg: #0b0b0b;
+    --color-surface: #1a1a1a;
+    --color-surface-alt: #262626;
+    --color-text: #ffffff;
+    --color-text-muted: #aaa;
+    --color-primary: #ff2a2a;
+    --color-primary-hover: #ffffff;
+
+    --font-family: 'Poppins', sans-serif;
+
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 15px;
+
+    --shadow-red: rgba(255, 0, 0, 0.4);
+    --shadow-card: rgba(255, 0, 0, 0.5);
+
+    --transition: 0.3s ease;
+
+    --container-width: 1140px;
+}
+
+/* ---------- 2. Reset & Base ---------- */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* ---------- 3. Buttons ---------- */
+
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: var(--color-primary);
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.btn:hover {
+    background: var(--color-primary-hover);
+    color: #000;
+    transform: scale(1.05);
+}
+
+.btn--outline {
+    background: transparent;
+    border: 2px solid var(--color-primary);
+}
+
+.btn--outline:hover {
+    background: var(--color-primary);
+    color: var(--color-text);
+    transform: scale(1.05);
+}
+
+/* ---------- 4. Header & Navigation ---------- */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #111;
+    z-index: 1000;
+    box-shadow: 0 0 15px var(--shadow-red);
+}
+
+.navbar {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+}
+
+.navbar__brand {
+    color: var(--color-primary);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.navbar__menu {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar__link {
+    color: var(--color-text);
+    font-weight: 400;
+    transition: color var(--transition);
+}
+
+.navbar__link:hover,
+.navbar__link.active {
+    color: var(--color-primary);
+}
+
+.navbar__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.navbar__toggle span {
+    width: 26px;
+    height: 3px;
+    background: var(--color-text);
+    border-radius: 2px;
+    transition: transform var(--transition), opacity var(--transition);
+}
+
+.navbar__toggle--active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.navbar__toggle--active span:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar__toggle--active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ---------- 5. Hero ---------- */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 1rem 3rem;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+        url("images/banner.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero__title {
+    font-size: clamp(2.2rem, 6vw, 3.75rem);
+    color: var(--color-primary);
+    text-shadow: 0 0 20px var(--color-primary);
+}
+
+.hero__tagline {
+    margin: 20px 0;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+}
+
+.hero__timer {
+    margin-top: 40px;
+}
+
+.hero__timer-label {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 8px;
+}
+
+.hero__timer-value {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.hero__clock {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+}
+
+/* ---------- 6. Sections ---------- */
+
+.section {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: auto;
+    padding: 100px 0;
+}
+
+.section--center {
+    text-align: center;
+}
+
+.section__title {
+    text-align: center;
+    color: var(--color-primary);
+    margin-bottom: 40px;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+/* ---------- 7. Cards ---------- */
+
+.about__grid,
+.news__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--color-surface);
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    border: 2px solid transparent;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 25px var(--shadow-card);
+}
+
+.card__title {
+    margin-bottom: 15px;
+    color: var(--color-primary);
+}
+
+.card__value {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.card__text {
+    color: var(--color-text-muted);
+}
+
+/* ---------- 8. Forms ---------- */
+
+.form {
+    background: var(--color-surface);
+    padding: 35px;
+    border-radius: var(--radius-lg);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.form__group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form__group label {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.form__group input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid transparent;
+    outline: none;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-alt);
+    color: var(--color-text);
+    font-size: 0.95rem;
+    transition: border-color var(--transition);
+}
+
+.form__group input:focus {
+    border-color: var(--color-primary);
+}
+
+.form__group input.invalid {
+    border-color: var(--color-primary);
+}
+
+.form__actions {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* ---------- 9. Points Table ---------- */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.points-table {
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+.points-table th {
+    background: var(--color-primary);
+    padding: 15px;
+}
+
+.points-table td {
+    background: var(--color-surface);
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+}
+
+/* ---------- 10. Rules Grid ---------- */
+
+.rules__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.rules-card {
+    background: var(--color-surface);
+    padding: 25px;
+    border-radius: var(--radius-lg);
+    border: 2px solid transparent;
+    border-left: 4px solid var(--color-primary);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.rules-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 25px var(--shadow-card);
+}
+
+.rules-card--wide {
+    grid-column: 1 / -1;
+}
+
+.rules-card__title {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+.rules-card__subtitle {
+    color: var(--color-primary);
+    margin: 15px 0 8px;
+    font-size: 1rem;
+}
+
+.rules-card__text {
+    color: var(--color-text-muted);
+    margin-bottom: 4px;
+}
+
+.rules-card__total {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.rules-list {
+    padding-left: 0;
+}
+
+.rules-list li {
+    padding: 6px 0;
+    color: var(--color-text-muted);
+    border-bottom: 1px solid #222;
+}
+
+.rules-list li:last-child {
+    border-bottom: none;
+}
+
+.rules-list--ordered {
+    list-style: decimal;
+    padding-left: 20px;
+}
+
+.rules-list--ordered li::marker {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* ---------- 11. Winner ---------- */
+
+.winner-box {
+    background: var(--color-surface);
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    border: 2px solid transparent;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.winner-box:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 25px var(--shadow-card);
+}
+
+.winner-box__title {
+    color: var(--color-primary);
+    margin: 15px 0 5px;
+}
+
+.winner-box__value {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* ---------- 12. FAQ ---------- */
+
+.faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.faq-item {
+    background: var(--color-surface);
+    padding: 25px;
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--color-primary);
+}
+
+.faq-item__question {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.faq-item__answer {
+    color: #ccc;
+}
+
+/* ---------- 13. Payment / Contact / Community ---------- */
+
+.payment__qr {
+    width: 250px;
+    margin: 20px auto;
+    border: 4px solid var(--color-primary);
+    border-radius: var(--radius-md);
+}
+
+.payment__label {
+    color: var(--color-primary);
+    margin-top: 20px;
+}
+
+.payment__value {
+    font-weight: 600;
+}
+
+.contact__item {
+    margin: 12px;
+    font-size: 18px;
+}
+
+.community__links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* ---------- 14. Footer ---------- */
+
+.footer {
+    background: #111;
+    text-align: center;
+    padding: 25px;
+}
+
+.footer__text {
+    color: var(--color-text-muted);
+}
+
+/* ---------- 15. Loader ---------- */
+
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.loader__title {
+    color: var(--color-primary);
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* ---------- 16. Floating Buttons ---------- */
+
+.music-btn,
+.top-btn {
+    position: fixed;
+    right: 20px;
+    z-index: 9999;
+    border: none;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+
+.music-btn {
+    bottom: 85px;
+    padding: 12px 20px;
+    background: var(--color-primary);
+    color: var(--color-text);
+    font-size: 16px;
+    border-radius: 50px;
+    box-shadow: 0 0 15px var(--shadow-red);
+}
+
+.music-btn:hover {
+    background: var(--color-primary-hover);
+    color: #000;
+}
+
+.top-btn {
+    bottom: 20px;
+    width: 50px;
+    height: 50px;
+    background: var(--color-primary);
+    color: var(--color-text);
+    font-size: 22px;
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--shadow-red);
+    display: none;
+}
+
+.top-btn:hover {
+    background: var(--color-primary-hover);
+    color: #000;
+}
+
+/* ---------- 17. Toast Notifications ---------- */
+
+.toast-container {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 320px;
+}
+
+.toast {
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-alt);
+    color: var(--color-text);
+    border-left: 4px solid var(--color-primary);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast--visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast--success {
+    border-left-color: #2ecc71;
+}
+
+.toast--error {
+    border-left-color: var(--color-primary);
+}
+
+/* ---------- 18. Accessibility ---------- */
+
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .toast-container {
+        top: 80px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+}
+
+/* ---------- 19. Scrollbar ---------- */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 4px;
+}
+
+html {
+    scrollbar-color: var(--color-primary) #111;
+    scrollbar-width: thin;
+}
+
+/* ---------- 20. Responsive ---------- */
+
+@media (max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .navbar__menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 15px;
+        text-align: center;
+    }
+
+    .navbar__menu--open {
+        display: flex;
+    }
+
+    .navbar__toggle {
+        display: flex;
+        position: absolute;
+        right: 5%;
+        top: 20px;
+    }
+
+    .hero__title {
+        font-size: 38px;
+    }
+
+    .hero__tagline {
+        font-size: 18px;
+    }
+
+    .section__title {
+        font-size: 30px;
+    }
+
+    .form {
+        grid-template-columns: 1fr;
+        padding: 25px 20px;
+    }
+
+    .community__links {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* ---------- 21. Reduced Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

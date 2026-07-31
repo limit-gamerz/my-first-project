@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Fire Esports Tournament - Play, win, and become champion. Register your squad today.">
+    <meta name="keywords" content="Free Fire, tournament, esports, squad, battle royale, registration">
+    <meta name="theme-color" content="#0b0b0b">
+    <title>Free Fire Tournament | Register Now</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============================================================
+         Loading Screen
+    ============================================================ -->
+    <div id="loader" class="loader">
+        <h1 class="loader__title">FREE FIRE TOURNAMENT</h1>
+    </div>
+
+    <!-- ============================================================
+         Header / Navigation
+    ============================================================ -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="#home" class="navbar__brand">FREE FIRE TOURNAMENT</a>
+
+            <button class="navbar__toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="navbar__menu" id="navMenu">
+                <li><a href="#home" class="navbar__link">Home</a></li>
+                <li><a href="#about" class="navbar__link">About</a></li>
+                <li><a href="#register" class="navbar__link">Registration</a></li>
+                <li><a href="pointstable.html" class="navbar__link">Standings</a></li>
+                <li><a href="#points" class="navbar__link">Rules</a></li>
+                <li><a href="#payment" class="navbar__link">Payment</a></li>
+                <li><a href="#contact" class="navbar__link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ============================================================
+             Hero
+        ============================================================ -->
+        <section class="hero" id="home">
+            <div class="hero__content">
+                <h1 class="hero__title">FREE FIRE ESPORTS TOURNAMENT</h1>
+                <p class="hero__tagline">Play • Win • Become Champion</p>
+
+                <a href="#register" class="btn btn--primary">Register Now</a>
+
+                <div class="hero__timer">
+                    <p class="hero__timer-label">Tournament Starts In</p>
+                    <p class="hero__timer-value" id="timer">-- Days -- Hours -- Minutes -- Seconds</p>
+                    <p class="hero__clock" id="liveClock">Loading...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             Tournament Details
+             Edit date, time, entry fee and prize pool here.
+        ============================================================ -->
+        <section class="section" id="about">
+            <h2 class="section__title">Tournament Details</h2>
+            <div class="about__grid">
+                <article class="card">
+                    <h3 class="card__title">Entry Fee</h3>
+                    <p class="card__value">₹100 Per Squad</p>
+                </article>
+                <article class="card">
+                    <h3 class="card__title">Prize Pool</h3>
+                    <p class="card__value">₹1150</p>
+                </article>
+                <article class="card">
+                    <h3 class="card__title">Date</h3>
+                    <p class="card__value">15 August 2026</p>
+                </article>
+                <article class="card">
+                    <h3 class="card__title">Time</h3>
+                    <p class="card__value">8:00 PM</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             Announcements
+        ============================================================ -->
+        <section class="section" id="news">
+            <h2 class="section__title">Latest Announcements</h2>
+            <div class="news__grid">
+                <article class="card">
+                    <h3 class="card__title">🔥 Tournament Registration Open</h3>
+                    <p class="card__text">Register now before all slots are full.</p>
+                </article>
+                <article class="card">
+                    <h3 class="card__title">🎁 Prize Pool Confirmed</h3>
+                    <p class="card__text">Prize pool is now ₹1150.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             Registration Form
+        ============================================================ -->
+        <section class="section" id="register">
+            <h2 class="section__title">Registration Form</h2>
+            <form class="form" id="registrationForm" novalidate>
+                <div class="form__group">
+                    <label for="teamName">Team Name</label>
+                    <input type="text" id="teamName" name="teamName" placeholder="Team Name" required>
+                </div>
+                <div class="form__group">
+                    <label for="leaderName">Leader Name</label>
+                    <input type="text" id="leaderName" name="leaderName" placeholder="Leader Name" required>
+                </div>
+                <div class="form__group">
+                    <label for="leaderUid">Leader UID</label>
+                    <input type="text" id="leaderUid" name="leaderUid" placeholder="Leader UID" required>
+                </div>
+                <div class="form__group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile" placeholder="Mobile Number" required>
+                </div>
+                <div class="form__group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="form__group">
+                    <label for="player2">Player 2 UID</label>
+                    <input type="text" id="player2" name="player2" placeholder="Player 2 UID">
+                </div>
+                <div class="form__group">
+                    <label for="player3">Player 3 UID</label>
+                    <input type="text" id="player3" name="player3" placeholder="Player 3 UID">
+                </div>
+                <div class="form__group">
+                    <label for="player4">Player 4 UID</label>
+                    <input type="text" id="player4" name="player4" placeholder="Player 4 UID">
+                </div>
+                <div class="form__group">
+                    <label for="substitute">Substitute UID</label>
+                    <input type="text" id="substitute" name="substitute" placeholder="Substitute UID">
+                </div>
+                <div class="form__actions">
+                    <button type="submit" class="btn btn--primary">Submit Registration</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ============================================================
+             Point System & Rules
+             Edit prize amounts, points and rules here.
+        ============================================================ -->
+        <section class="section" id="points">
+            <h2 class="section__title">🏆 Point System</h2>
+            <div class="rules__grid">
+
+                <!-- Placement Points -->
+                <article class="rules-card">
+                    <h3 class="rules-card__title">Placement Points</h3>
+                    <div class="table-wrap">
+                        <table class="points-table">
+                            <thead>
+                                <tr>
+                                    <th>Placement</th>
+                                    <th>Points</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>🥇 1st</td><td>12</td></tr>
+                                <tr><td>🥈 2nd</td><td>9</td></tr>
+                                <tr><td>🥉 3rd</td><td>8</td></tr>
+                                <tr><td>4th</td><td>7</td></tr>
+                                <tr><td>5th</td><td>6</td></tr>
+                                <tr><td>6th</td><td>5</td></tr>
+                                <tr><td>7th</td><td>4</td></tr>
+                                <tr><td>8th</td><td>3</td></tr>
+                                <tr><td>9th</td><td>2</td></tr>
+                                <tr><td>10th</td><td>1</td></tr>
+                                <tr><td>11th - 12th</td><td>0</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- Kill Points -->
+                <article class="rules-card">
+                    <h3 class="rules-card__title">🔥 Kill Points</h3>
+                    <p class="rules-card__text">1 Kill = 1 Point</p>
+                    <h4 class="rules-card__subtitle">Example</h4>
+                    <p class="rules-card__text">Placement: 2nd = 9 Points</p>
+                    <p class="rules-card__text">Kills: 8 = 8 Points</p>
+                    <p class="rules-card__total">Total = 17 Points</p>
+                </article>
+
+                <!-- Map Rotation -->
+                <article class="rules-card">
+                    <h3 class="rules-card__title">🗺️ Map Rotation</h3>
+                    <ul class="rules-list">
+                        <li>Bermuda</li>
+                        <li>Kalahari</li>
+                        <li>Purgatory</li>
+                        <li>Nexterra</li>
+                        <li>Solara</li>
+                    </ul>
+                </article>
+
+                <!-- Disqualification Rules -->
+                <article class="rules-card">
+                    <h3 class="rules-card__title">🚫 Disqualification Rules</h3>
+                    <ul class="rules-list">
+                        <li>Cheating / Hacking</li>
+                        <li>Teaming with other squads</li>
+                        <li>Fake registration details</li>
+                        <li>Toxic behaviour in lobby or chat</li>
+                        <li>Intentional disconnect exploit</li>
+                        <li>Misbehaving with the organizers</li>
+                    </ul>
+                </article>
+
+                <!-- Tie Breaker -->
+                <article class="rules-card">
+                    <h3 class="rules-card__title">📋 Tie Breaker</h3>
+                    <p class="rules-card__text">If two teams finish with equal total points:</p>
+                    <ol class="rules-list rules-list--ordered">
+                        <li>More Booyahs</li>
+                        <li>More total kills</li>
+                        <li>Higher placement in the last match</li>
+                        <li>Organizer's decision</li>
+                    </ol>
+                </article>
+
+                <!-- Prize Distribution -->
+                <article class="rules-card">
+                    <h3 class="rules-card__title">💰 Prize Distribution</h3>
+                    <ul class="rules-list">
+                        <li>🥇 1st Place – ₹550</li>
+                        <li>🥈 2nd Place – ₹300</li>
+                        <li>🥉 3rd Place – ₹200</li>
+                        <li>MVP – ₹100</li>
+                    </ul>
+                </article>
+
+                <!-- Lobby Rules -->
+                <article class="rules-card rules-card--wide">
+                    <h3 class="rules-card__title">📢 Lobby Rules</h3>
+                    <ul class="rules-list">
+                        <li>Characters and pets are allowed unless restricted by the organizer.</li>
+                        <li>Spectators are not allowed.</li>
+                        <li>Submitting a screenshot after each match is mandatory.</li>
+                        <li>Keeping recording ON is recommended.</li>
+                    </ul>
+                </article>
+
+                <!-- Payment Proof -->
+                <article class="rules-card">
+                    <h3 class="rules-card__title">💳 Payment Proof</h3>
+                    <ul class="rules-list">
+                        <li>Payment screenshot / UPI transaction proof is mandatory after paying the entry fee.</li>
+                        <li>Registration is confirmed only after the payment proof is verified.</li>
+                        <li>Send the payment screenshot to the organizer on WhatsApp.</li>
+                    </ul>
+                </article>
+
+                <!-- Form Screenshot -->
+                <article class="rules-card">
+                    <h3 class="rules-card__title">📸 Form Screenshot</h3>
+                    <ul class="rules-list">
+                        <li>After submitting the registration form, take a screenshot of the confirmation.</li>
+                        <li>Keep the form screenshot safe until the tournament ends.</li>
+                        <li>Share the form screenshot with the organizer if requested.</li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ============================================================
+             Previous Winners
+        ============================================================ -->
+        <section class="section" id="winner">
+            <h2 class="section__title">🏆 Previous Winners</h2>
+            <div class="winner-box">
+                <h3 class="winner-box__title">Season 1 Champion</h3>
+                <p class="winner-box__value">TEAM Vortex Gaming</p>
+                <h3 class="winner-box__title">MVP</h3>
+                <p class="winner-box__value">VTX.limit</p>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             FAQ
+        ============================================================ -->
+        <section class="section" id="faq">
+            <h2 class="section__title">Frequently Asked Questions</h2>
+            <div class="faq__list">
+                <article class="faq-item">
+                    <h3 class="faq-item__question">How to Register?</h3>
+                    <p class="faq-item__answer">Fill the registration form and pay the entry fee.</p>
+                </article>
+                <article class="faq-item">
+                    <h3 class="faq-item__question">How will I get Room ID?</h3>
+                    <p class="faq-item__answer">Room ID &amp; Password will be shared 15 minutes before the match.</p>
+                </article>
+                <article class="faq-item">
+                    <h3 class="faq-item__question">Can I change players?</h3>
+                    <p class="faq-item__answer">Yes, before registration closes.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             Payment
+             Replace images/qr.png with your real UPI QR code.
+        ============================================================ -->
+        <section class="section section--center" id="payment">
+            <h2 class="section__title">Payment</h2>
+            <img class="payment__qr" src="images/qr.png" alt="Payment QR Code">
+            <h3 class="payment__label">UPI ID</h3>
+            <p class="payment__value">freefire@upi</p>
+            <h3 class="payment__label">Payment Contact</h3>
+            <p class="payment__value">+91 0011223344</p>
+        </section>
+
+        <!-- ============================================================
+             Contact
+             Update with your real WhatsApp, Instagram and Email.
+        ============================================================ -->
+        <section class="section section--center" id="contact">
+            <h2 class="section__title">Contact Us</h2>
+            <p class="contact__item">WhatsApp : +91 1122445533</p>
+            <p class="contact__item">Instagram : @Team Vortex Gaming</p>
+            <p class="contact__item">Email : support@gmail.com</p>
+        </section>
+
+        <!-- ============================================================
+             Community
+             Update href="#" with your real group links.
+        ============================================================ -->
+        <section class="section section--center" id="community">
+            <h2 class="section__title">Join Community</h2>
+            <div class="community__links">
+                <a class="btn btn--outline" href="#">WhatsApp</a>
+                <a class="btn btn--outline" href="#">Discord</a>
+                <a class="btn btn--outline" href="#">Telegram</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+         Footer
+    ============================================================ -->
+    <footer class="footer">
+        <p class="footer__text">© 2026 Free Fire Tournament</p>
+    </footer>
+
+    <!-- ============================================================
+         Background Music
+         Replace music files with your own audio if needed.
+    ============================================================ -->
+    <audio id="bgMusic" loop>
+        <source src="music.wav" type="audio/wav">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicBtn" class="music-btn" type="button">🎵 Music</button>
+
+    <!-- Back To Top -->
+    <button id="topBtn" class="top-btn" type="button" aria-label="Back to top">⬆</button>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
